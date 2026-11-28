@@ -37,7 +37,12 @@ def choice_answer_clean(pred: str):
 
 
 def parse_digits(num):
-    num = regex.sub(",", "", str(num))
+    num = str(num)
+    if "," in num:
+        grouped_number = r"[+-]?\d{1,3}(?:,\d{3})+(?:\.\d*)?(?:[eE][+-]?\d+)?(?:\\?%)?"
+        if not re.fullmatch(grouped_number, num.strip()):
+            return None
+        num = num.replace(",", "")
     try:
         return float(num)
     except:
