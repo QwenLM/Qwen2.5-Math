@@ -74,17 +74,17 @@ def evaluate(data_name, prompt_type, samples: list=None, file_path: str=None, ma
         "num_samples": len(samples),
         "num_scores": len(scores),
         "timeout_samples": timeout_cnt,
-        "empty_samples": len([s for s in samples if not s['pred'][-1]]),
+        "empty_samples": len([s for s in samples if not s['pred'][0]]),
         "acc": mean_score[0]
     }
 
-    # each type score
+    # Match the first generation used by the overall accuracy.
     if "type" in samples[0]:
         type_scores = {}
         for sample in samples:
             if sample['type'] not in type_scores:
                 type_scores[sample['type']] = []
-            type_scores[sample['type']].append(sample['score'][-1])
+            type_scores[sample['type']].append(sample['score'][0])
         type_scores = {k: np.round(np.array(v).mean() * 100, decimals=1) for k, v in type_scores.items()}
         type_scores = {k: v for k, v in sorted(type_scores.items(), key=lambda item: item[0])}
         result_json['type_acc'] = type_scores
