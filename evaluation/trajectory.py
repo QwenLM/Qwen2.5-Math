@@ -20,7 +20,8 @@ def text_to_trajectory(traj_str: str) -> None:
     cur_content = ""
 
     # print(traj_str)
-    for i, line in enumerate(traj_str.split("\n")):
+    lines = traj_str.split("\n")
+    for i, line in enumerate(lines):
         if line == "```python": # program begin
             assert cur_role == "rationale"
             if cur_content:
@@ -40,7 +41,7 @@ def text_to_trajectory(traj_str: str) -> None:
             cur_role = "rationale"
         else: # content
             cur_content += line
-            if i < len(traj_str.split("\n")) - 1:
+            if i < len(lines) - 1:
                 cur_content += "\n"
     # the last content
     if cur_content:
