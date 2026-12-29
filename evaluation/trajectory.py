@@ -61,9 +61,10 @@ def trajectory_to_text(trajectory: list) -> str:
 
 
 def is_execution_success(output):
-    error_key_words = ["error", "exception", "no algorithms", "no algorithms", "cannot", "nan", "..."]
-    success = all([k not in output.lower() for k in error_key_words])
-    return success
+    output = output.lower()
+    error_key_words = ["error", "exception", "no algorithms", "cannot", "..."]
+    # Mathematical terms such as "determinant" contain the substring "nan".
+    return not any(k in output for k in error_key_words) and not re.search(r"\bnan\b", output)
 
 
 def extract_program(text:str=None, trajectory:list=None, last_only=False) -> str:
