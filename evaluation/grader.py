@@ -85,6 +85,8 @@ def math_equal(
     # print("Judge:", prediction, reference)
     if prediction is None or reference is None:
         return False
+    if not str(prediction).strip() or not str(reference).strip():
+        return False
     if str(prediction.strip().lower()) == str(reference.strip().lower()):
         return True
     if (

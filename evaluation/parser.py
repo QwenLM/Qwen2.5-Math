@@ -250,6 +250,8 @@ def strip_string(string, skip_unit=False):
         string = _string
 
     if not skip_unit:
+        # Unwrap a standalone answer so the unit loop cannot reduce it to \text{}.
+        string = re.sub(r"^\\text\{([^{}]*)\}$", r"\1", string).strip()
         # Remove unit: texts
         for _ in range(2):
             for unit_text in unit_texts:
