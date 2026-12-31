@@ -70,6 +70,12 @@ def str_to_pmatrix(input_str):
     return ", ".join(pmatrix_list)
 
 
+def _strip_single_token_braces(s: str) -> str:
+    # Drop LaTeX braces around a single token, keeping grouping braces intact.
+    s = re.sub(r"\{(\\(?:[A-Za-z]+)|[A-Za-z0-9])\}", r"\1", s)
+    return re.sub(r"(?<=[\^_])\{([+-]?\d+(?:\.\d+)?)\}", r"\1", s)
+
+
 def math_equal(
     prediction: Union[bool, float, str],
     reference: Union[float, str],
@@ -140,9 +146,8 @@ def math_equal(
     ):
         pred_str = pred_str.strip("[]()")
         ref_str = ref_str.strip("[]()")
-    for s in ["{", "}", "(", ")"]:
-        ref_str = ref_str.replace(s, "")
-        pred_str = pred_str.replace(s, "")
+    pred_str = _strip_single_token_braces(pred_str)
+    ref_str = _strip_single_token_braces(ref_str)
     if pred_str.lower() == ref_str.lower():
         return True
 
